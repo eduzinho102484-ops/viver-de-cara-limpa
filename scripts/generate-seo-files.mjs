@@ -16,6 +16,8 @@ if (site.protocol !== "https:" || site.pathname !== "/" || site.search || site.h
 const routes = [
   "/",
   "/site",
+  "/politica-de-privacidade",
+  "/politica-de-cookies",
   "/dependencia-de-cocaina",
   "/dependencia-de-crack",
   "/dependencia-de-maconha",

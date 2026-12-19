@@ -22,6 +22,16 @@ const pages = [
     title: "Orientação sobre Tratamento e Clínicas | Viver de Cara Limpa",
     description: "Entenda como buscar tratamento para dependência química, conhecer possibilidades de acolhimento e encontrar apoio para você ou sua família.",
   },
+  {
+    path: "/politica-de-privacidade",
+    title: "Política de Privacidade | Viver de Cara Limpa",
+    description: "Saiba como o site trata dados pessoais e como exercer seus direitos de privacidade.",
+  },
+  {
+    path: "/politica-de-cookies",
+    title: "Política de Cookies | Viver de Cara Limpa",
+    description: "Conheça o armazenamento usado pelo site e gerencie suas preferências de recursos externos.",
+  },
   ...Object.values(substancePages).map((page) => ({
     path: page.slug,
     title: page.seoTitle,

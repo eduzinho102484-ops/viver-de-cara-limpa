@@ -1,6 +1,6 @@
-export function Logo({ light = false }) {
+export function Logo({ light = false, href = "#inicio" }) {
   return (
-    <a href="#inicio" className={`logo ${light ? "logo-light" : ""}`} aria-label="Viver de Cara Limpa — início">
+    <a href={href} className={`logo ${light ? "logo-light" : ""}`} aria-label="Viver de Cara Limpa — início">
       <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill={light ? "#e8efe9" : "#1f3d33"} />
         <path

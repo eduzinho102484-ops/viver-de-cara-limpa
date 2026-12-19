@@ -1,5 +1,5 @@
 import { Logo, navLinks } from "./Logo.jsx";
-import PrivacyPolicy from "./PrivacyPolicy.jsx";
+import PrivacyLinks from "../privacy/PrivacyLinks.jsx";
 import { config, phoneHref } from "../config.js";
 import Reveal from "./Reveal.jsx";
 import MeteorField from "./MeteorField.jsx";
@@ -26,9 +26,7 @@ export default function Footer() {
                 <a href={l.href}>{l.label}</a>
               </li>
             ))}
-            <li>
-              <a href="#privacidade">Política de privacidade</a>
-            </li>
+
           </ul>
         </nav>
         <div>
@@ -45,11 +43,10 @@ export default function Footer() {
         </div>
       </Reveal>
       <Reveal className="container">
-        <PrivacyPolicy />
+        <PrivacyLinks />
         <p className="footer-legal">
-          Este site não coleta dados por formulários e não oferece diagnóstico nem tratamento médico. A organização
-          deve confirmar os procedimentos de privacidade descritos nesta página antes da publicação. Em situação de
-          emergência, procure o SAMU (192) ou um serviço de saúde.
+          Este site oferece orientação informativa e não substitui atendimento de saúde. Em situação de emergência,
+          procure o SAMU (192) ou um serviço de saúde.
         </p>
         <p className="footer-legal">© {new Date().getFullYear()} Viver de Cara Limpa. Todos os direitos reservados.</p>
       </Reveal>

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/generate-seo-files.mjs && vite build && node scripts/prerender-seo.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:privacy": "node scripts/test-privacy.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

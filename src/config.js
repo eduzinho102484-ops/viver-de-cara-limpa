@@ -6,7 +6,7 @@ const digits = (value = "") => String(value).replace(/\D/g, "");
 
 export const config = {
   name: "Viver de Cara Limpa",
-  whatsappNumber: digits(5511926271272),
+  whatsappNumber: digits(env.VITE_WHATSAPP_NUMBER || "5511926271272"),
   phoneDisplay: (env.VITE_PHONE_DISPLAY || "").trim(),
   email: (env.VITE_EMAIL || "").trim(),
   privacyController: (env.VITE_PRIVACY_CONTROLLER || "").trim(),

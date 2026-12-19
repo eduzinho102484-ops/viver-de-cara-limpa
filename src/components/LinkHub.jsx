@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Logo } from "./Logo.jsx";
 import Icon from "./Icon.jsx";
 import Reveal from "./Reveal.jsx";
-import { config, whatsappUrl } from "../config.js";
+import { whatsappUrl } from "../config.js";
+import ConsentImage from "../privacy/ConsentImage.jsx";
+import PrivacyLinks from "../privacy/PrivacyLinks.jsx";
 
 const actions = [
   { label: "Informações sobre valores", message: "Olá! Gostaria de receber informações sobre valores e opções de atendimento.", icon: "price" },
@@ -48,7 +50,7 @@ export default function LinkHub() {
       <header className="link-hub-header"><Logo /></header>
       <section className="link-hub-content" aria-labelledby="hub-title">
         <div className="link-hub-photo-wrap" aria-roledescription="carrossel">
-          <img
+          <ConsentImage
             className="link-hub-photo"
             key={topic.src}
             src={topic.src}
@@ -90,14 +92,14 @@ export default function LinkHub() {
             Acessar o site completo
           </a>
         </div>
-        <div className="link-hub-team" aria-label="Profissionais de saúde, imagem ilustrativa">
-          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=240&q=75" alt="" loading="lazy" width="72" height="72" />
+        <div className="link-hub-team">
+          <ConsentImage src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=240&q=75" alt="" fallbackAlt="" loading="lazy" width="72" height="72" />
           <div><strong>Um primeiro contato com respeito</strong><span>Converse com nossa equipe pelo WhatsApp.</span></div>
         </div>
       </section>
       <footer className="link-hub-footer">
         <span>Viver de Cara Limpa</span>
-        {config.privacyEmail && <a href={`mailto:${config.privacyEmail}`}>Privacidade e contato</a>}
+        <PrivacyLinks />
       </footer>
       <a className="floating-whatsapp link-hub-whatsapp" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
         <Icon name="whatsapp" size={24} fill="currentColor" stroke="none" />

@@ -1,4 +1,5 @@
 import WhatsAppButton from "./WhatsAppButton.jsx";
+import ConsentImage from "../privacy/ConsentImage.jsx";
 
 // Preparado para integração futura com Google Maps: se a clínica tiver `mapsUrl`
 // (ou coordenadas), basta usar aqui. Por ora, abre a busca do Maps pelo endereço.
@@ -12,7 +13,7 @@ export default function ClinicCard({ clinic }) {
   return (
     <article className="card clinic-card">
       {clinic.photoUrl && (
-        <img src={clinic.photoUrl} alt={`Estrutura da ${clinic.name}`} loading="lazy" className="clinic-photo" />
+        <ConsentImage src={clinic.photoUrl} fallbackSrc={null} alt={`Estrutura da ${clinic.name}`} loading="lazy" className="clinic-photo" />
       )}
       <div className="clinic-body">
         <h3>{clinic.name}</h3>

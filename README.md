@@ -1,57 +1,69 @@
-# Viver de Cara Limpa — Site institucional (etapa 1: interface pública)
+# Viver de Cara Limpa
 
-React + Vite. Somente a interface pública; painel administrativo e banco de dados ficam para a próxima etapa.
+Site institucional em React e Vite, com conteúdo informativo e links de orientação pelo WhatsApp.
 
-## Como rodar
+## Executar
 
 ```bash
 npm install
-cp .env.example .env   # preencha com os dados OFICIAIS
+cp .env.example .env
 npm run dev
 ```
 
-Build de produção: `npm run build` (saída em `dist/`).
+Para gerar a versão de produção e verificar o comportamento de privacidade
 
-## Dados oficiais (arquivo `.env`)
+```bash
+npm run build
+npm run test:privacy
+npm run preview
+```
+
+A saída de produção fica em `dist/`. O build gera páginas HTML com metadados para as rotas públicas e atualiza o sitemap. A configuração do Netlify publica `dist/`.
+
+## Privacidade e cookies
+
+As páginas ficam em `/politica-de-privacidade` e `/politica-de-cookies`. O aviso aparece enquanto não houver escolha salva. A pessoa pode aceitar, rejeitar ou escolher separadamente imagens do Unsplash e fontes do Google Fonts. As solicitações desses recursos são feitas após a permissão. Sem ela, são usadas ilustrações locais e fontes do dispositivo. O botão **Preferências de cookies** no rodapé permite alterar ou retirar a escolha.
+
+O código não cria cookies próprios e não inclui ferramentas de publicidade ou análise de audiência. A escolha fica no `localStorage` sob a chave `vdc-privacy-preferences` até ser alterada ou removida. A escolha não apaga dados que um serviço externo já tenha recebido. Serviços externos podem usar tecnologias próprias conforme suas políticas.
+
+Os links do WhatsApp são acionados pela pessoa e abrem uma mensagem editável. O site não recebe relatos de saúde por formulário. As mensagens iniciais não indicam uma condição de saúde específica. Os links de localização abrem uma busca no Google Maps quando selecionados.
+
+O teste `test:privacy` verifica as nove rotas, os estados iniciais e de recusa, a validação da preferência salva e a disponibilização das imagens externas após permissão. As interações do atendimento e os procedimentos internos da organização ficam fora do alcance desse teste.
+
+## Dados oficiais
+
+Preencha as variáveis no arquivo `.env` local e no ambiente de produção. Os valores devem ser confirmados pela organização.
 
 | Variável | Uso |
 |---|---|
-| `VITE_WHATSAPP_NUMBER` | Só dígitos com país e DDD (ex.: 5511999999999). Sem ele, os botões de WhatsApp não aparecem. |
-| `VITE_PHONE_DISPLAY` | Telefone exibido no site |
-| `VITE_EMAIL` | E-mail institucional (opcional) |
-| `VITE_PRIVACY_CONTROLLER` | Nome oficial do controlador de dados, confirmado pela organização |
-| `VITE_PRIVACY_EMAIL` | Canal para solicitações de privacidade; se vazio, usa `VITE_EMAIL` |
-| `VITE_ADDRESS` | Localização da organização (opcional) |
-| `VITE_SITE_URL` | URL pública, usada no SEO (canonical) |
-
-Campos vazios simplesmente não aparecem.
-
-## Estrutura
-
-```
-src/
-  components/   Header, Hero, About, Services, Clinics, ClinicCard, Process,
-                Faq, Contact, Footer, PrivacyPolicy, WhatsAppButton, FloatingWhatsApp
-  data/
-    content.js  textos de serviços, etapas e FAQ
-    clinics.js  lista de clínicas (VAZIA de propósito)
-    api.js      fetchClinics(): hoje lê o arquivo local; depois, a API Spring Boot
-  config.js     leitura do .env e links do WhatsApp
-  styles/global.css
-```
-
-## Clínicas
-
-`src/data/clinics.js` está vazio: a seção mostra um aviso até que clínicas **reais e verificadas** sejam cadastradas (formato descrito no próprio arquivo). Para integrar com Java/Spring Boot + PostgreSQL, troque o corpo de `fetchClinics()` em `data/api.js` por um `fetch` ao endpoint. O botão "Ver localização" já abre o Google Maps pelo endereço (ou por `mapsUrl`).
+| `VITE_WHATSAPP_NUMBER` | Número oficial com país e DDD. Se vazio, o site mantém o número existente no código. |
+| `VITE_PHONE_DISPLAY` | Telefone exibido no site, se informado. |
+| `VITE_EMAIL` | E-mail institucional, se informado. |
+| `VITE_PRIVACY_CONTROLLER` | Identificação formal do controlador exibida na política. |
+| `VITE_PRIVACY_EMAIL` | E-mail oficial para direitos de privacidade. Se vazio, usa `VITE_EMAIL` e, na ausência dele, o link de WhatsApp. |
+| `VITE_ADDRESS` | Localização da organização, se informada. |
+| `VITE_SITE_URL` | Origem HTTPS do domínio público para metadados e sitemap. |
 
 ## Antes de publicar
 
-- Preencher o `.env` com o número oficial de WhatsApp.
-- Confirmar o domínio público definitivo. O padrão preparado no projeto é `https://viverdecaralimpa.com.br`; se o domínio escolhido for outro, atualizar `VITE_SITE_URL` no `.env` local e nas variáveis de ambiente do Netlify.
-- Cadastrar o domínio no Netlify e configurar os registros DNS conforme os valores apresentados pelo próprio Netlify; o código não configura DNS nem compra o domínio.
-- O comando `npm run build` gera `sitemap.xml` e `robots.txt` para o domínio definido em `VITE_SITE_URL`.
-- **Revisar a política de privacidade** (`PrivacyPolicy.jsx`) com um profissional jurídico e confirmar finalidades, compartilhamentos e prazos de retenção com o controlador.
-- Validar os textos informativos com responsável técnico da área da saúde.
-- Incluir foto real e autorizada das clínicas quando forem cadastradas.
-- Executar `npm ci`, `npm audit` e `npm run build` antes de publicar.
-- No Netlify, `netlify.toml` publica `dist/` e `public/_headers` define os cabeçalhos; conferir a resposta HTTP depois do primeiro deploy.
+- Confirmar a identidade do controlador, o número de WhatsApp e o canal responsável por atender solicitações de titulares.
+- Confirmar com a organização as finalidades, bases legais, prazos de guarda, medidas de proteção e eventuais encaminhamentos de dados de saúde no atendimento. Ajustar a política às práticas efetivas.
+- Confirmar a hospedagem, seus registros e os fornecedores em uso. Verificar a versão publicada e atualizar as políticas se houver novos serviços, formulários ou cookies.
+- Submeter a política à revisão jurídica e os textos informativos à revisão do responsável técnico de saúde.
+- Se novos recursos opcionais forem adicionados, condicioná-los à escolha correspondente e atualizar as preferências e a política.
+
+Referências oficiais
+
+- [Lei nº 13.709/2018](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
+- [ANPD — Guia Orientativo sobre Cookies e Proteção de Dados Pessoais](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/processo-guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf)
+- [ANPD — Direitos dos titulares](https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares)
+
+## Estrutura
+
+- `src/privacy/` contém as páginas, o aviso, as preferências e a exibição condicional de imagens.
+- `src/components/` contém as páginas e os componentes do site.
+- `src/data/` contém os textos e a lista local de clínicas.
+- `public/images/` contém as ilustrações locais.
+- `scripts/` contém a geração de metadados e o teste de privacidade.
+
+A lista de clínicas está vazia até que a organização cadastre informações reais e verificadas em `src/data/clinics.js`.

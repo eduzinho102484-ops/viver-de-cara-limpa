@@ -1,4 +1,6 @@
 import { Logo } from "./Logo.jsx";
+import ConsentImage from "../privacy/ConsentImage.jsx";
+import PrivacyLinks from "../privacy/PrivacyLinks.jsx";
 import WhatsAppButton from "./WhatsAppButton.jsx";
 import Reveal from "./Reveal.jsx";
 import FloatingWhatsApp from "./FloatingWhatsApp.jsx";
@@ -33,7 +35,7 @@ export default function SubstanceArticlePage({ article }) {
               <p className="substance-note">Este conteúdo é informativo e não substitui avaliação de profissionais de saúde.</p>
             </Reveal>
             <Reveal className="substance-hero-image" delay={120}>
-              <img src={article.image} alt={article.imageAlt} width="1000" height="1100" fetchPriority="high" decoding="async" />
+              <ConsentImage src={article.image} fallbackSrc="/images/orientacao.svg" fallbackAlt="Ilustração de duas pessoas em conversa" alt={article.imageAlt} width="1000" height="1100" fetchPriority="high" decoding="async" />
               <span>Orientação começa com escuta e respeito.</span>
             </Reveal>
           </div>
@@ -119,7 +121,7 @@ export default function SubstanceArticlePage({ article }) {
           </div>
         </section>
       </main>
-      <footer className="substance-footer"><div className="container"><Logo light /><span>Viver de Cara Limpa · Informação com respeito.</span></div></footer>
+      <footer className="substance-footer"><div className="container"><Logo light href="/" /><span>Viver de Cara Limpa · Informação com respeito.</span><PrivacyLinks /></div></footer>
       <FloatingWhatsApp />
     </div>
   );

@@ -25,7 +25,7 @@ export const substancePages = {
       "Impactos na saúde, nos relacionamentos, no trabalho ou na vida financeira.",
     ],
     careIntro: "O cuidado é definido após avaliação profissional e pode reunir acompanhamento médico, psicológico e apoio multiprofissional. A modalidade e a intensidade do acompanhamento dependem das necessidades de cada pessoa.",
-    message: "Olá! Gostaria de conversar sobre opções de orientação relacionadas ao uso de cocaína.",
+    message: "Olá! Gostaria de conversar e receber orientação sobre possibilidades de apoio.",
     sources: [
       { label: "Ministério da Saúde — informações sobre drogas e caminhos de atendimento no SUS", href: "https://bvsms.saude.gov.br/20-2-dia-nacional-de-combate-as-drogas-e-ao-alcoolismo/" },
       { label: "Ministério da Saúde — Centros de Atenção Psicossocial (CAPS)", href: "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps" },
@@ -58,7 +58,7 @@ export const substancePages = {
       "Isolamento, conflitos familiares ou prejuízos na rotina, nos estudos e no trabalho.",
     ],
     careIntro: "O cuidado deve ser individualizado e pode envolver acompanhamento médico, psicológico, assistência social e participação da família quando a pessoa desejar. A equipe de saúde avalia quais modalidades de atendimento são adequadas para cada situação.",
-    message: "Olá! Gostaria de conversar sobre opções de orientação relacionadas ao uso de crack.",
+    message: "Olá! Gostaria de conversar e receber orientação sobre possibilidades de apoio.",
     sources: [
       { label: "Ministério da Saúde — informações sobre crack e cocaína (Programa #TamoJunto)", href: "https://bvsms.saude.gov.br/bvs/publicacoes/programa_tamojunto_guia_professor.pdf" },
       { label: "Ministério da Saúde — como funciona o acolhimento nos CAPS", href: "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps" },
@@ -91,7 +91,7 @@ export const substancePages = {
       "Prejuízos na rotina, nos estudos, no trabalho ou nos relacionamentos.",
     ],
     careIntro: "O acompanhamento deve considerar a situação e as necessidades de cada pessoa. Pode incluir psicoterapia, avaliação e acompanhamento médico, apoio psicossocial e estratégias para lidar com situações que favorecem o consumo e fortalecer hábitos saudáveis.",
-    message: "Olá! Gostaria de conversar sobre opções de orientação relacionadas ao uso de maconha.",
+    message: "Olá! Gostaria de conversar e receber orientação sobre possibilidades de apoio.",
     sources: [
       { label: "CDC — transtorno por uso de cannabis e sinais possíveis (em inglês)", href: "https://www.cdc.gov/cannabis/health-effects/cannabis-use-disorder.html" },
       { label: "Ministério da Saúde — Centros de Atenção Psicossocial (CAPS)", href: "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps" },
@@ -130,7 +130,7 @@ export const substancePages = {
       text: "Em pessoas com uso pesado e prolongado, reduzir ou parar de repente pode provocar abstinência grave. Converse com um profissional de saúde para avaliar como fazer isso com segurança.",
     },
     urgentText: "Convulsões, confusão intensa, alucinações ou piora importante após reduzir ou interromper o álcool podem indicar uma urgência. Procure um serviço de emergência ou chame o SAMU pelo 192.",
-    message: "Olá! Gostaria de conversar sobre opções de orientação relacionadas ao uso de álcool.",
+    message: "Olá! Gostaria de conversar e receber orientação sobre possibilidades de apoio.",
     sources: [
       { label: "Ministério da Saúde — planejamento terapêutico para transtornos por uso de álcool", href: "https://linhasdecuidado.saude.gov.br/portal/transtornos-por-uso-de-alcool-no-adulto/unidade-de-atencao-primaria/planejamento-terapeutico/" },
       { label: "Ministério da Saúde — Centros de Atenção Psicossocial (CAPS)", href: "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps" },
@@ -169,7 +169,7 @@ export const substancePages = {
       text: "A interrupção súbita de alguns medicamentos, incluindo certos benzodiazepínicos e opioides, pode causar abstinência ou outros riscos. Converse com quem acompanha o tratamento antes de mudar a dose ou parar.",
     },
     urgentText: "Se houver suspeita de intoxicação, dificuldade para despertar, respiração lenta ou difícil, convulsão ou perda de consciência, procure atendimento de urgência ou chame o SAMU pelo 192.",
-    message: "Olá! Gostaria de conversar sobre opções de orientação relacionadas ao uso de medicamentos.",
+    message: "Olá! Gostaria de conversar e receber orientação sobre possibilidades de apoio.",
     sources: [
       { label: "Ministério da Saúde — dependência física de opioides e diferença em relação à adição", href: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2023/manual-de-cuidados-paliativos-2a-edicao" },
       { label: "Ministério da Saúde — Centros de Atenção Psicossocial (CAPS)", href: "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps" },

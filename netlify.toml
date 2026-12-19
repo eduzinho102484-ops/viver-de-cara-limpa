@@ -36,3 +36,13 @@
   from = "/dependencia-de-medicamentos"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/politica-de-privacidade"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/politica-de-cookies"
+  to = "/index.html"
+  status = 200

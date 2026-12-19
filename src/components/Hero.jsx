@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import ConsentImage from "../privacy/ConsentImage.jsx";
 import WhatsAppButton from "./WhatsAppButton.jsx";
 import Reveal from "./Reveal.jsx";
 import MeteorField from "./MeteorField.jsx";
@@ -33,7 +34,8 @@ export default function Hero() {
           </div>
         </Reveal>
         <Reveal className="hero-photo" delay={120}>
-          <img
+          <ConsentImage
+            fallbackSrc="/images/paisagem.svg"
             className="hero-photo-image"
             src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=80"
             srcSet="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=768&q=75 768w, https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=80 1200w, https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=82 1800w"
